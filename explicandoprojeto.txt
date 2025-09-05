@@ -1,0 +1,23 @@
+Este projeto simula um banco de dados relacional da Premier League, contendo:
+
+Clubes: nome, cidade e estádio.
+
+Jogadores: nome, clube e categoria.
+
+Partidas: clubes mandante/visitante, placar e data.
+
+
+
+
+
+Criação e povoamento das tabelas (CREATE + INSERT)
+
+Consultas SQL com JOIN, GROUP BY, WHERE
+
+Estatísticas como:
+
+Gols marcados por clube
+
+Lista de jogadores por time
+
+Partidas com nomes dos clubes

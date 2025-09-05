@@ -1,0 +1,208 @@
+ --criação do banco de dados
+
+
+PremierLeague.db.27
+
+SELECIONAR 
+  p .id_clube ,
+  c1 .nome  AS  time_casa ,
+  p .gols_casa ,
+  p .gols_fora ,
+  c2 .nome  AS  time_fora ,
+  p.dados​
+DE  partidas  p
+JOIN  clubes  c1 ON p .clube_casa_id = c1 .id_clube    
+JOIN  clubes  c2 ON p .clube_fora_id = c2 .id_clube ;    
+
+
+-- criei a tabela de clubes
+
+
+create table Clubes( 
+  id_clube int primary key,
+  nome varchar (100),
+  estadio varchar (100),
+  cidade varchar (100));
+
+-- aqui eu criei a tabela de jogadores e usei a segunda chave pro id do clube
+
+CREATE TABLE jogadores (
+    id INT PRIMARY KEY,
+    nome VARCHAR(100),
+    idade INT,
+    posicao VARCHAR(50),
+    id_clube INT,
+    FOREIGN KEY (id_clube) REFERENCES clubes(id)
+);
+
+-- criei a tabela das partidas, onde encontra-se se o clube jogou fora ou em casa e os gols 
+
+
+CREATE TABLE partidas (
+    id_clube  INT PRIMARY KEY,
+    clube_casa_id INT,
+    clube_fora_id INT,
+    gols_casa INT,
+    gols_fora INT,
+    data DATE,
+    FOREIGN KEY (clube_casa_id) REFERENCES clube(id),
+    FOREIGN KEY (clube_fora_id) REFERENCES cuble (id)
+);
+
+
+
+
+
+INSERT INTO clubes   (id_clube,nome) VALUES
+('1','Arsenal'),
+('2','Aston Villa'),
+('3','Bournemouth'),
+('4','Brentford'),
+('5','Brighton & Hove Albion'),
+('6','Chelsea'),
+('7','Crystal Palace'),
+('8','Everton'),
+('9','Fulham'),
+('10','Ipswich Town'),
+('11','Leicester City'),
+('12','Liverpool'),
+('13','Manchester City'),
+('14','Manchester United'),
+('15','Newcastle United'),
+('16','Nottingham Forest'),
+('17','Southampton'),
+('18','Tottenham Hotspur'),
+('19','West Ham United'),
+('20','Wolverhampton Wanderers');
+
+
+
+
+
+INSERT INTO jogadores (nome, id_clube, posicao) VALUES
+('Akanji, Manuel Obafemi', 13, 'Principal'),
+('Ake, Nathan Benjamin', 13, 'Principal'),
+('Carson, Scott Paul', 13, 'Principal'),
+('De Bruyne, Kevin', 13, 'Principal'),
+('Doku, Jeremy Baffour', 13, 'Principal'),
+('Dos Santos Gato Alves Dias, Ruben', 13, 'Principal'),
+('Foden, Philip Walter', 13, 'Principal'),
+('Gonzalez Iglesias, Nicolas', 13, 'Principal'),
+('Grealish, Jack Peter', 13, 'Principal'),
+('Gundogan, Ilkay', 13, 'Principal'),
+('Gvardiol, Josko', 13, 'Principal'),
+('Haaland, Erling Braut', 13, 'Principal'),
+('Hernandez Cascante, Rodrigo', 13, 'Principal'),
+('Kovacic, Mateo', 13, 'Principal'),
+('Marmoush, Omar Khaled', 13, 'Principal'),
+('McAtee, James John', 13, 'Principal'),
+('Mota Veiga De Carvalho E Silva, Bernardo', 13, 'Principal'),
+('Nunes, Matheus Luiz', 13, 'Principal'),
+('Ortega Moreno, Stefan', 13, 'Principal'),
+('Santana De Moraes, Ederson', 13, 'Principal'),
+('Stones, John', 13, 'Principal');
+
+INSERT INTO jogadores (nome, id_clube, posicao) VALUES
+('Bayindir, Altay', 14, 'Principal'),
+('Borges Fernandes, Bruno Miguel', 14, 'Principal'),
+('Casimiro, Carlos Henrique', 14, 'Principal'),
+('Dalot Teixeira, Jose Diogo', 14, 'Principal'),
+('De Ligt, Matthijs', 14, 'Principal'),
+('Diallo, Amad', 14, 'Principal'),
+('Eriksen, Christian Dannemann', 14, 'Principal'),
+('Evans, Jonathan Grant', 14, 'Principal'),
+('Heaton, Thomas David', 14, 'Principal'),
+('Lindelof, Victor Jorgen Nilsson', 14, 'Principal'),
+('Maguire, Harry Jacob', 14, 'Principal'),
+('Martinez, Lisandro', 14, 'Principal'),
+('Mazraoui, Noussair', 14, 'Principal'),
+('Mee, Dermot William', 14, 'Principal'),
+('Mount, Mason Tony', 14, 'Principal'),
+('Onana Onana, Andre', 14, 'Principal'),
+('Shaw, Luke Paul Hoare', 14, 'Principal'),
+('Ugarte Ribeiro, Manuel', 14, 'Principal'),
+('Zirkzee, Joshua Orobosa', 14, 'Principal');
+
+
+
+
+INSERT INTO jogadores (nome, id_clube, posicao) VALUES
+('William Saliba', 1, 'Principal'),
+('Kieran Tierney', 1, 'Principal'),
+('Ben White', 1, 'Principal'),
+('Thomas Partey', 1, 'Principal'),
+('Gabriel Magalhães', 1, 'Principal'),
+('Bukayo Saka', 1, 'Principal'),
+('Martin Ødegaard', 1, 'Principal'),
+('Gabriel Jesus', 1, 'Principal'),
+('Gabriel Martinelli', 1, 'Principal'),
+('Jurrien Timber', 1, 'Principal'),
+('Jakub Kiwior', 1, 'Principal'),
+('Oleksandr Zinchenko', 1, 'Principal'),
+('Takehiro Tomiyasu', 1, 'Principal'),
+('Leandro Trossard', 1, 'Principal'),
+('Jorginho', 1, 'Principal'),
+('David Raya', 1, 'Principal'),
+('Mikel Merino', 1, 'Principal'),
+('Kai Havertz', 1, 'Principal'),
+('Raheem Sterling', 1, 'Principal'),
+('Neto', 1, 'Principal'),
+('Riccardo Calafiori', 1, 'Principal'),
+('Declan Rice', 1, 'Principal');
+
+
+
+UPDATE clubes SET cidade = 'Londres', estadio = 'Emirates Stadium' WHERE id_clube = 1;
+UPDATE clubes SET cidade = 'Birmingham', estadio = 'Villa Park' WHERE id_clube = 2;
+UPDATE clubes SET cidade = 'Bournemouth', estadio = 'Vitality Stadium' WHERE id_clube = 3;
+UPDATE clubes SET cidade = 'Brentford', estadio = 'Gtech Community Stadium' WHERE id_clube = 4;
+UPDATE clubes SET cidade = 'Brighton', estadio = 'Falmer Stadium' WHERE id_clube = 5;
+UPDATE clubes SET cidade = 'Londres', estadio = 'Stamford Bridge' WHERE id_clube = 6;
+UPDATE clubes SET cidade = 'Londres', estadio = 'Selhurst Park' WHERE id_clube = 7;
+UPDATE clubes SET cidade = 'Liverpool', estadio = 'Goodison Park' WHERE id_clube = 8;
+UPDATE clubes SET cidade = 'Londres', estadio = 'Craven Cottage' WHERE id_clube = 9;
+UPDATE clubes SET cidade = 'Ipswich', estadio = 'Portman Road' WHERE id_clube = 10;
+UPDATE clubes SET cidade = 'Leicester', estadio = 'King Power Stadium' WHERE id_clube = 11;
+UPDATE clubes SET cidade = 'Liverpool', estadio = 'Anfield' WHERE id_clube = 12;
+UPDATE clubes SET cidade = 'Manchester', estadio = 'Etihad Stadium' WHERE id_clube = 13;
+UPDATE clubes SET cidade = 'Manchester', estadio = 'Old Trafford' WHERE id_clube = 14;
+UPDATE clubes SET cidade = 'Newcastle upon Tyne', estadio = 'St James Park' WHERE id_clube = 15;
+UPDATE clubes SET cidade = 'Nottingham', estadio = 'City Ground' WHERE id_clube = 16;
+UPDATE clubes SET cidade = 'Southampton', estadio = 'St Mary''s Stadium' WHERE id_clube = 17;
+UPDATE clubes SET cidade = 'Londres', estadio = 'Tottenham Hotspur Stadium' WHERE id_clube = 18;
+UPDATE clubes SET cidade = 'Londres', estadio = 'London Stadium' WHERE id_clube = 19;
+UPDATE clubes SET cidade = 'Wolverhampton', estadio = 'Molineux Stadium' WHERE id_clube = 20;
+
+
+
+INSERT INTO partidas (id_clube, clube_casa_id, clube_fora_id, gols_casa, gols_fora, data) VALUES
+(1, 1, 2, 3, 2, '2024-08-12'),
+(2, 3, 4, 1, 1, '2024-08-13'),
+(3, 5, 6, 2, 2, '2024-08-14'),
+(4, 7, 8, 0, 1, '2024-08-15'),
+(5, 9, 10, 1, 3, '2024-08-16'),
+(6, 11, 12, 2, 0, '2024-08-17'),
+(7, 13, 14, 3, 1, '2024-08-18'),
+(8, 15, 16, 1, 0, '2024-08-19'),
+(9, 17, 18, 0, 2, '2024-08-20'),
+(10, 19, 20, 1, 1, '2024-08-21'),
+(11, 2, 3, 2, 2, '2024-08-22'),
+(12, 4, 5, 0, 1, '2024-08-23'),
+(13, 6, 7, 3, 0, '2024-08-24'),
+(14, 8, 9, 1, 1, '2024-08-25'),
+(15, 10, 11, 0, 0, '2024-08-26'),
+(16, 12, 13, 2, 3, '2024-08-27'),
+(17, 14, 15, 1, 4, '2024-08-28'),
+(18, 16, 17, 3, 2, '2024-08-29'),
+(19, 18, 19, 0, 0, '2024-08-30'),
+(20, 20, 1, 1, 3, '2024-08-31');
+
+
+
+
+
+
+
+
+
+ 

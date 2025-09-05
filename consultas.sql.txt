@@ -1,0 +1,39 @@
+
+
+-- aqui eu usei o join para listar todas as partidas com clubes mandantes e visitantes 
+
+
+
+SELECT 
+  p.id_clube,
+  c1.nome AS time_casa,
+  p.gols_casa,
+  p.gols_fora,
+  c2.nome AS time_fora,
+  p.data
+FROM partidas p
+JOIN clubes c1 ON p.clube_casa_id = c1.id_clube
+JOIN clubes c2 ON p.clube_fora_id = c2.id_clube;
+
+
+-- usei de novo o join para listar os jogadores e seus respectivos clubes 
+
+SELECT 
+  j.nome AS jogador,
+  c.nome AS clube,
+  j.categoria
+FROM jogadores j
+JOIN clubes c ON j.id_clube = c.id_clube
+ORDER BY c.nome;
+
+
+
+ -- usei group by e order by (mostrar os clubes e o totol  de gols marcados como mandante  
+
+SELECT 
+  c.nome AS clube,
+  SUM(p.gols_casa) AS gols_marcados_em_casa
+FROM partidas p
+JOIN clubes c ON p.time_casa_id = c.id_clube
+GROUP BY c.nome
+ORDER BY gols_marcados_em_casa DESC;
